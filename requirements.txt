@@ -1,0 +1,11 @@
+# Runtime dependencies for PyNAppl (Python 3.11)
+# Install with:  pip install -r requirements.txt
+# Or editable:   pip install -e .
+
+numpy==2.2.6
+scipy==1.16.1
+pandas==2.3.2
+matplotlib==3.10.6
+PyQt5==5.15.11
+numba==0.61.2
+pyabf==2.3.8
