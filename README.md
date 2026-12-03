@@ -8,66 +8,43 @@ PyNAppl is a desktop GUI for nanopore current-trace analysis. It loads Chimera `
 **License:** MIT (see [LICENSE.md](LICENSE.md))  
 **Python:** 3.11
 
----
+\---
 
 ## Features
 
-- Parallel file loading with early preview in the Data Viewer
-- Adaptive resampling / low-pass filtering
-- Baseline QC (negative spikes, mean/std stability)
-- Event detection with edge refinement and optional SSA polish
-- **Event Detection** tab: scatter plot (68%/95% KDE contours) + single-event inspection
-- **Event Analysis** tab: interactive KDE centers + automatic blockage/duration calibration ratios
-- Batch workflow over Date/Sample folder trees with scatter export
-- Noise analysis (PSD, RMS / peak-to-peak)
-- Optional event persistence (`.pkl`)
+* Parallel file loading with early preview in the Data Viewer
+* Adaptive resampling / low-pass filtering
+* Baseline QC (negative spikes, mean/std stability)
+* Event detection with edge refinement and optional SSA polish
+* **Event Detection** tab: scatter plot (68%/95% KDE contours) + single-event inspection
+* **Event Analysis** tab: interactive KDE centers + automatic blockage/duration calibration ratios
+* Batch workflow over Date/Sample folder trees with scatter export
+* Noise analysis (PSD, RMS / peak-to-peak)
+* Optional event persistence (`.pkl`)
 
----
+\---
 
 ## Requirements
 
-| Package     | Version  |
-|-------------|----------|
-| Python      | 3.11.x   |
-| numpy       | 2.2.6    |
-| scipy       | 1.16.1   |
-| pandas      | 2.3.2    |
-| matplotlib  | 3.10.6   |
-| PyQt5       | 5.15.11  |
-| numba       | 0.61.2   |
-| pyabf       | 2.3.8    |
+|Package|Version|
+|-|-|
+|numpy|2.2.6|
+|scipy|1.16.1|
+|pandas|2.3.2|
+|matplotlib|3.10.6|
+|PyQt5|5.15.11|
+|numba|0.61.2|
+|pyabf|2.3.8|
 
 Versions are pinned in `requirements.txt` and `pyproject.toml` to match a known-working environment.
 
----
+\---
 
 ## Installation
 
 From the repository root:
 
-### Option A — one command (recommended)
 
-Creates an editable install and pulls all runtime dependencies:
-
-```bash
-python -m venv .venv
-```
-
-**Windows (PowerShell):**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-pip install -e .
-```
-
-**Linux / macOS:**
-
-```bash
-source .venv/bin/activate
-pip install -e .
-```
-
-### Option B — requirements file only
 
 ```bash
 python -m venv .venv
@@ -81,29 +58,15 @@ Then run the app from the repo root so local packages resolve:
 python main.py
 ```
 
-### Optional: development tools
-
-```bash
-pip install -e ".[dev]"
-```
-
----
+\---
 
 ## Running the application
-
-After `pip install -e .`:
-
-```bash
-pynappl
-```
-
-or:
 
 ```bash
 python main.py
 ```
 
----
+\---
 
 ## Typical workflow
 
@@ -117,7 +80,7 @@ python main.py
 
 In-app help is available from the Help dialog.
 
----
+\---
 
 ## Project layout
 
@@ -125,7 +88,7 @@ In-app help is available from the Help dialog.
 PyNAppl/
 ├── main.py                 # Application entry point
 ├── gui/                    # PyQt5 UI tabs and controller
-├── data_processing/        # Event detection, QC, batch workflow
+├── data\\\_processing/        # Event detection, QC, batch workflow
 ├── fileimport/             # Chimera / ABF loaders
 ├── plotting/               # Plot helpers and exports
 ├── worker/                 # Background QRunnable workers
@@ -137,10 +100,11 @@ PyNAppl/
 └── README.md
 ```
 
----
+\---
 
 ## Notes
 
-- Target platform in development is **Windows**; PyQt5 and numba wheels are required.
-- Large recordings may use temporary memmap-backed buffers.
-- Event detection quality depends strongly on baseline QC and resampling settings (`decimationFactor`, `f_pass_kHz`, `deviation_sigma`, `min_blockage`).
+* Target platform in development is **Windows**; PyQt5 and numba wheels are required.
+* Large recordings may use temporary memmap-backed buffers.
+* Event detection quality depends strongly on baseline QC and resampling settings (`decimationFactor`, `f\\\_pass\\\_kHz`, `deviation\\\_sigma`, `min\\\_blockage`).
+
